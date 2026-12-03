@@ -7,10 +7,10 @@ repository for the language.
 - `src/hello.gleam` is hello world. Printing performs the stdlib's ambient
   `io.Console` effect, which needs no handler but can be handled: the file
   shouts with one handler and captures output with `io.capture`. Run it with
-  `gleam run -m hello`.
+  `gleamx run -m hello`.
 - `src/gleamx_playground.gleam` reads and writes files through a `Files`
   effect and runs the same code against an in-memory file system and the real
-  disk. Run it with `gleam run`.
+  disk. Run it with `gleamx run`.
 
 ## Setup
 
@@ -24,12 +24,13 @@ for repo in gleamx gleam_stdlib gleam_erlang gleam_javascript gleam_json gleam_o
   git clone --branch effects https://github.com/abeljim/$repo.git || git clone https://github.com/abeljim/$repo.git
 done
 
-# Build the compiler
-(cd gleamx && cargo build -p gleam)
+# Install the compiler as `gleamx` (needs a recent stable Rust)
+cargo install --path gleamx/gleam-bin --locked
 
 cd gleamx_playground
-../gleamx/target/debug/gleam run                       # Erlang
-../gleamx/target/debug/gleam run --target javascript   # JavaScript
+gleamx run                         # Erlang
+gleamx run --target javascript     # JavaScript
+gleamx run -m hello                # hello world
 ```
 
 `gleam_erlang` and `gleam_otp` only work on the Erlang target and

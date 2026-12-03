@@ -1,8 +1,8 @@
 //// A program that reads and writes files through a `Files` effect, run once
 //// against an in-memory file system and once against the real disk.
 ////
-////   gleam run                         # Erlang
-////   gleam run --target javascript
+////   gleamx run                         # Erlang
+////   gleamx run --target javascript
 
 import gleam/dict.{type Dict}
 import gleam/int

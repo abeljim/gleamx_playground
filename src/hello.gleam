@@ -1,7 +1,7 @@
 //// Hello world.
 ////
-////   gleam run -m hello
-////   gleam run -m hello --target javascript
+////   gleamx run -m hello
+////   gleamx run -m hello --target javascript
 
 import gleam/io
 import gleam/string
