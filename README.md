@@ -4,8 +4,10 @@ A project for trying [gleamx](https://github.com/abeljim/gleamx), a fork of
 Gleam with Koka-style algebraic effects. See `EFFECTS.md` in the gleamx
 repository for the language.
 
-- `src/hello.gleam` is hello world, printing through a `Console` effect with
-  two different handlers. Run it with `gleam run -m hello`.
+- `src/hello.gleam` is hello world. Printing performs the stdlib's ambient
+  `io.Console` effect, which needs no handler but can be handled: the file
+  shouts with one handler and captures output with `io.capture`. Run it with
+  `gleam run -m hello`.
 - `src/gleamx_playground.gleam` reads and writes files through a `Files`
   effect and runs the same code against an in-memory file system and the real
   disk. Run it with `gleam run`.

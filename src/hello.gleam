@@ -1,4 +1,4 @@
-//// Hello world, printing through an effect.
+//// Hello world.
 ////
 ////   gleam run -m hello
 ////   gleam run -m hello --target javascript
@@ -6,36 +6,31 @@
 import gleam/io
 import gleam/string
 
-/// Something that can show text. `greet` asks for it; a handler decides how.
-pub effect Console {
-  print(text: String) -> Nil
+/// Printing performs the stdlib's `io.Console` effect, so this is inferred as
+/// `fn(String) -> Nil uses {io.Console}`. Console is ambient: it never needs
+/// handling, but it can be handled.
+fn greet(name: String) -> Nil {
+  io.println("Hello, " <> name <> "!")
 }
 
-fn greet(name: String) -> Nil uses {Console} {
-  print("Hello, " <> name <> "!")
-}
-
-/// Prints to standard output.
-fn with_stdout(action: fn() -> a uses {Console, ..e}) -> a uses e {
+/// The same `greet`, louder: a handler for `io.Console`.
+fn shouting(action: fn() -> a uses {io.Console, ..e}) -> a uses e {
   handle action() {
-    print(text, resume) -> {
-      io.println(text)
+    io.print(text, resume) -> {
+      io.print(string.uppercase(text))
       resume(Nil)
     }
-  }
-}
-
-/// Prints to standard output, loudly. Same `greet`, different handler.
-fn shouting(action: fn() -> a uses {Console, ..e}) -> a uses e {
-  handle action() {
-    print(text, resume) -> {
-      io.println(string.uppercase(text))
+    io.print_error(text, resume) -> {
+      io.print_error(string.uppercase(text))
       resume(Nil)
     }
   }
 }
 
 pub fn main() {
-  with_stdout(fn() { greet("world") })
+  greet("world")
   shouting(fn() { greet("gleamx") })
+
+  let #(Nil, output) = io.capture(fn() { greet("captured") })
+  io.println("Captured " <> string.inspect(output))
 }
