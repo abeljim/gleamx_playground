@@ -15,7 +15,7 @@ branch:
 
 ```sh
 mkdir gleamx-workspace && cd gleamx-workspace
-for repo in gleamx gleam_stdlib gleam_erlang gleam_javascript simplifile gleamx_playground; do
+for repo in gleamx gleam_stdlib gleam_erlang gleam_javascript gleam_json gleam_otp simplifile gleamx_playground; do
   git clone --branch effects https://github.com/abeljim/$repo.git || git clone https://github.com/abeljim/$repo.git
 done
 
@@ -27,5 +27,6 @@ cd gleamx_playground
 ../gleamx/target/debug/gleam run --target javascript   # JavaScript
 ```
 
-`gleam_erlang` only works on the Erlang target and `gleam_javascript` only on
-the JavaScript target, so import them only from code for that target.
+`gleam_erlang` and `gleam_otp` only work on the Erlang target and
+`gleam_javascript` only on the JavaScript target, so import them only from
+code for that target.
