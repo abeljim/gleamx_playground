@@ -1,0 +1,11 @@
+name = "gleamx_playground"
+version = "1.0.0"
+
+# Everything comes from the local gleamx ports next to this directory.
+# gleam_erlang only works on the Erlang target and gleam_javascript only on
+# the JavaScript target; import them only from code for that target.
+[dependencies]
+gleam_stdlib = { path = "../gleam_stdlib" }
+gleam_erlang = { path = "../gleam_erlang" }
+gleam_javascript = { path = "../gleam_javascript" }
+simplifile = { path = "../simplifile" }
