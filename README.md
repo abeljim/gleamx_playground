@@ -24,7 +24,9 @@ for repo in gleamx gleam_stdlib gleam_erlang gleam_javascript gleam_json gleam_o
   git clone --branch effects https://github.com/abeljim/$repo.git || git clone https://github.com/abeljim/$repo.git
 done
 
-# Install the compiler as `gleamx` (needs a recent stable Rust)
+# Install the compiler as `gleamx`, with Nix (works on NixOS)...
+nix profile install github:abeljim/gleamx/effects
+# ...or with a recent stable Rust
 cargo install --path gleamx/gleam-bin --locked
 
 cd gleamx_playground
